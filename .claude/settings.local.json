@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker:*)",
+      "Bash(Get-Process:*)",
+      "Bash(tasklist:*)",
+      "Bash(taskkill:*)",
+      "Bash(powershell:*)",
+      "Bash(Start-Process:*)",
+      "Bash(wsl:*)",
+      "Bash(where docker:*)",
+      "Bash(echo \\\\Docker:*)",
+      "WebSearch",
+      "Bash(wmic logicaldisk:*)",
+      "Read(//e/知识库管理系统/YunZhouClub/$APPDATA/Docker/**)",
+      "Read(//mnt/c/Users/zhangkunlun01/AppData/Roaming/Docker/**)"
+    ]
+  }
+}
