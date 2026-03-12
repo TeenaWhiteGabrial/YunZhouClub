@@ -11,6 +11,7 @@
         :style="{
             height: height
         }"
+        :loop="true"
         :autoplay="{
             delay: 4000,
             disableOnInteraction: false
@@ -38,8 +39,8 @@
                 </template>
             </div>
             <div class="banner-info" :key="idx">
-              <h2 class="text-shadow-xs text-12 font-bold mb-4 w-73">{{ item.title }}</h2>
-              <p class="banner-desc">{{ item.desc }}</p>
+              <h2 class="text-shadow-xs text-overflow-1 text-white text-8 font-bold mb-4 w-273">{{ item.title }}</h2>
+              
               <template v-if="item.button?.show">
                 <a
                   class="banner-btn"

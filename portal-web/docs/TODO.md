@@ -4,80 +4,63 @@
 
 这是一个基于 **Nuxt 4** 的企业级网站模板项目，采用现代化技术栈，支持动态主题、微前端、多种登录方式等功能。
 
----
-
-## 🗑️ 建议删除的内容
-
-| 文件/代码 | 原因 |
-|-----------|------|
-| `app/components/Tools/ZoneSelect.vue` | 区域选择器组件，如果项目不需要选址功能可删除 |
-| `app/components/Tools/ImageUpload.vue` | 图片上传组件，如果后台管理功能不多可删除 |
-| `app/pages/micro-pages/provider-work-bench.vue` | 微前端示例页面，如果不需要微前端可删除 |
-| `server/api/theme/config.post.ts` | 主题更新接口，如果主题只读不需要更新可删除 |
-| `modules/` 目录 | 当前为空，如无自定义模块可删除 |
-| `app/utils/jsencrypt.ts` | 如果不需要 RSA 加密登录可删除 |
-| `app/utils/components.ts` | 组件映射表，目前只有 Banner，可考虑简化 |
-| `server/mock/default.config.ts` | Mock 配置，如果对接真实 API 可删除 |
+**技术栈：**
+- 框架：Nuxt 4 + Vue 3 + TypeScript
+- UI 组件：Element Plus
+- 状态管理：Pinia + pinia-plugin-persistedstate
+- 样式：UnoCSS
+- 图标：@nuxt/icon
+- 微前端：@micro-zoe/micro-app
 
 ---
 
-## ⚠️ 需要完善/修复的问题
+## ⏳ 待办事项清单
 
+### 高优先级
 
-### 1. 环境变量不完整
-- **问题**: `.env.production` 中 `NUXT_SUPPLIER_MICRO_URL` 未定义但代码中有引用
-- **解决方案**: 添加以下配置到各环境配置文件：
+- [ ] **Docker 部署配置** - 添加 Dockerfile 和 docker-compose.yml
 
-```bash
-# 服务商工作台微前端地址
-NUXT_SUPPLIER_MICRO_URL = 'http://localhost:5173/'
+### 中优先级
+
+- [ ] **移除未使用的 `better-sqlite3` 依赖** - 需确认 `@nuxt/content` 是否需要
+- [ ] **实现或移除空函数** - 检查并清理无用代码
+- [ ] **创建 `.env.example` 模板** - 方便新成员快速配置环境
+
+### 低优先级（建议项）
+
+- [ ] **404 页面优化** - 当前 `error.vue` 使用默认页面，可自定义设计
+- [ ] **SEO 优化** - 添加 `@nuxtjs/seo` 模块
+- [ ] **性能监控** - 添加前端监控（如 Sentry）
+- [ ] **国际化支持** - 如需多语言可添加 `@nuxtjs/i18n`
+- [ ] **API 类型生成** - 如有 Swagger/OpenAPI 可自动生成类型
+- [ ] **单元测试** - 添加 Vitest 测试框架
+- [ ] **E2E 测试** - 添加 Playwright/Cypress 测试
+
+---
+
+## 📁 项目结构
+
 ```
-
-### 3. 类型定义缺失
-- **位置**: `app/composables/useTheme.ts`
-- **问题**: 使用了 `defaultTheme` 却未定义
-
-### 4. 错误处理不统一
-- **位置**: `app/composables/useCustomFetch.ts`
-- **问题**: `useSimpleFetch` 返回错误对象格式不统一 (`code: 500` vs 抛出错误)
-
-### 5. 登录状态判断冗余
-- **位置**: `app/utils/auth.ts`
-- **问题**: `goLoginPage` 中的登录逻辑可统一
-
-### 6. 未使用的依赖
-- **问题**: `better-sqlite3` 依赖未见使用场景
-
-### 7. CSS 复位文件
-- **位置**: `app/assets/css/reset.css`
-- **建议**: 检查是否必要
-
-### 8. 未实现的空函数
-- **位置**: `app/utils/auth.ts`
-- **问题**: `maxkeyGatewayLoginAbout` 和 `maxkeyUocLoginAbout` 函数部分实现
-
-### 9. 环境变量管理
-- **建议**: 添加 `.env.example` 模板文件
-
-### 10. 类型安全问题
-- **位置**: `app/pages/index.vue`
-- **问题**: `componentType` 的 `props` 为 `any` 类型
-
----
-
-## 📝 建议添加的功能
-
-1. **404 页面优化** - 当前 `error.vue` 使用默认页面，可自定义设计
-2. **SEO 优化** - 添加 `@nuxtjs/seo` 模块
-3. **性能监控** - 添加前端监控（如 Sentry）
-4. **国际化支持** - 如需多语言可添加 `@nuxtjs/i18n`
-5. **API 类型生成** - 如有 Swagger/OpenAPI 可自动生成类型
-6. **单元测试** - 添加 Vitest 测试框架
-7. **E2E 测试** - 添加 Playwright/Cypress 测试
-
----
-
-## 📁 项目结构评价
+E:\Template\industrial-vitesse-web-demo
+├── app/                      # 应用主目录
+│   ├── components/           # Vue 组件
+│   ├── composables/          # 组合式函数
+│   ├── layouts/              # 布局组件
+│   ├── pages/                # 页面组件
+│   ├── plugins/              # 插件
+│   ├── stores/               # Pinia 状态管理
+│   ├── utils/                # 工具函数
+│   └── assets/               # 静态资源
+├── server/                   # 服务端代码
+│   ├── api/                  # API 路由
+│   └── middleware/           # 中间件
+├── shared/                   # 共享代码
+│   └── types/                # TypeScript 类型定义
+├── modules/                  # Nuxt 模块
+│   └── theme/                # 主题模块
+├── docs/                     # 文档
+└── .env.*                    # 环境配置
+```
 
 **优点:**
 - 目录结构清晰 (app/, server/, shared/)
@@ -86,22 +69,21 @@ NUXT_SUPPLIER_MICRO_URL = 'http://localhost:5173/'
 - 组件按功能模块划分
 
 **不足:**
-- app/ 目录下层级可再细化
-- 静态资源和图片可分类更细
 - 缺少测试目录
 - 文档不完整
 
 ---
 
-## 🔧 待办事项清单
+## 📝 环境配置说明
 
-- [ ] 修复 `nuxt.config.ts` 中的拼写错误
-- [ ] 添加 `NUXT_SUPPLIER_MICRO_URL` 到所有环境配置文件
-- [ ] 定义 `defaultTheme` 常量
-- [ ] 统一错误处理格式
-- [ ] 重构登录状态判断逻辑
-- [ ] 移除未使用的 `better-sqlite3` 依赖
-- [ ] 审查 `reset.css` 的必要性
-- [ ] 实现或移除空函数
-- [ ] 创建 `.env.example` 模板
-- [ ] 修复 `index.vue` 类型安全问题
+| 配置文件 | 用途 |
+|---------|------|
+| `.env.localdev` | 本地开发环境 |
+| `.env.devtest` | 开发测试环境 |
+| `.env.test` | 测试环境 |
+| `.env.production` | 生产环境 |
+| `.env.example` | 环境配置模板（待创建） |
+
+---
+
+*最后更新：2026-03-10*

@@ -1,16 +1,15 @@
 /**
- * 跳转登录页面逻辑，分3种：maxkey、cloudMarket、uoc
+ * 跳转登录页面逻辑，分2种：maxkey、own
  */
-export async function goLoginPage(redirectUrl?:string) {
+export async function goLoginPage(url?:string) {
+    const redirectUrl = url || window.location.pathname + window.location.search
     const config = useRuntimeConfig()
-    if (['uoc', 'maxkey'].includes(config.public.loginType)) {
+    if (['maxkey'].includes(config.public.loginType)) {
         const state = Math.floor(Math.random() * 10000000000)
         await navigateTo(`${config.public.loginUrl}${window.location.origin}${window.location.pathname}&state=${state}`, { external: true })
-    } else if (redirectUrl){
-        await navigateTo(`/login?redirect=${redirectUrl}`)
     } else {
-        await navigateTo(`/login?redirect=${window.location.pathname}${window.location.search}`) 
-    }
+        await navigateTo(`/login?redirect=${redirectUrl}`)
+    } 
 }
 
 /**
@@ -28,7 +27,7 @@ export async function goRegisterPage(){
 export async function goLogout() {
     const authStore = useAuthStore()
     const config = useRuntimeConfig()
-    if (['uoc', 'maxkey'].includes(config.public.loginType)){
+    if (['maxkey'].includes(config.public.loginType)){
         authStore.clearLoginInfo()
         await navigateTo(`${config.public.logoutUrl}${window.location.origin}${window.location.pathname}`, { external: true, })
     } else {
@@ -38,56 +37,6 @@ export async function goLogout() {
             navigateTo('/')
         } else {
             ElMessage.error(`登出失败：${message}`)
-        }
-    }
-}
-
-/** 
- * maxkey，gateway登录、获取用户信息逻辑
- */
-export async function maxkeyGatewayLoginAbout(){
-
-}
-
-/**
- * uoc 登录、获取租户信息、Token、用户信息逻辑
- *  */ 
-export async function maxkeyUocLoginAbout(){
-    if(import.meta.client){        
-        const config = useRuntimeConfig()
-        const authStore = useAuthStore()
-        
-        if (!useSite().siteConfig.tenantId){
-            await useSite().fetchSiteConfig()
-        }
-
-        const searchParam = new URLSearchParams(window.location.search)
-        const paramCode = searchParam.get('code')
-
-        if (!paramCode){
-            return
-        }
-        
-        const tenant_id = useSite().siteConfig.tenantId
-        const redirect_uri = window.location.origin
-        const res:any = await $fetch('/uoc/user/login', {
-            method: 'post',
-            baseURL: config.public.apiBase,
-            body:{
-                tenant_id,
-                code: paramCode,
-                redirect_uri
-            }
-        })
-        clearCode()
-        if(res?.success === 'success'){
-            authStore.setToken(res.data?.maxKey_token)
-            authStore.setLoginInfo({
-                userName: res.data.USER.USER_NAME,
-                phone: res.data.USER.LOGIN_PHONE,
-                token: res.data?.maxKey_token,
-            })
-            authStore.setToken(res.data?.maxKey_token)
         }
     }
 }

@@ -13,7 +13,8 @@
       "WebSearch",
       "Bash(wmic logicaldisk:*)",
       "Read(//e/知识库管理系统/YunZhouClub/$APPDATA/Docker/**)",
-      "Read(//mnt/c/Users/zhangkunlun01/AppData/Roaming/Docker/**)"
+      "Read(//mnt/c/Users/zhangkunlun01/AppData/Roaming/Docker/**)",
+      "Bash(curl:*)"
     ]
   }
 }

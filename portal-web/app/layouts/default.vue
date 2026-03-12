@@ -21,15 +21,11 @@
   import HeaderApolloNavbar from '~/components/Header/ApolloNavbar.vue'
   const headerConfigData = ref<HeaderConfigData | null>(null)
 
-  const { data } = await useAsyncData('header', () => useSimpleFetch('/api/header/config',{
+  const {  data } = await useAsyncData('header', () => useSimpleFetch('/api/header/config',{
     withBaseRouter:true,
-    query: {
-      /** 一个网站对应一个顶底配置 */
-      code: useRuntimeConfig().public.projectKey || useRequestURL().host
-    }
   }))
-
-  if (data.value.code === 200) {
+  
+  if (data.value?.code === 200) {
     headerConfigData.value = data.value.data
   }
 
@@ -143,9 +139,7 @@
     if (config.public.loginType ==='maxkey'){  
       await login()
       await getUserInfo()
-    } else if(config.public.loginType === 'uoc'){
-      await maxkeyUocLoginAbout()
-    } else if (config.public.loginType === 'own'){
+    }  else if (config.public.loginType === 'own'){
       await getUserInfo()
     }
   })

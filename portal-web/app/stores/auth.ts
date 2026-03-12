@@ -1,6 +1,6 @@
 /**
  * 
- * maxkey和Uoc登录相关信息，以此为准
+ * maxkey登录相关信息，以此为准
  */
 
 export const useAuthStore = defineStore('authStore', {
@@ -23,8 +23,6 @@ export const useAuthStore = defineStore('authStore', {
             this.token = ''
             this.userId = ''
             this.roles = []
-            this.nickname = ''
-            this.avatar = ''
             removeCookieToken()
         },
         /**
@@ -36,8 +34,6 @@ export const useAuthStore = defineStore('authStore', {
             info.userName && (this.userName = info.userName)
             info.phone && (this.phone = info.phone)
             info.email && (this.email = info.email)
-            info.nickname && (this.nickname = info.nickname)
-            info.avatar && (this.avatar = info.avatar)
             if (info.roles && info.roles.length > 0) {
                 // 使用Set对象去除重复角色
                 this.roles = [...new Set([...(this.roles || []), ...info.roles])]
@@ -77,7 +73,7 @@ export const useAuthStore = defineStore('authStore', {
                     }})
                 if (response.code === 200 && response.data) {
                     // 存储token到cookie
-                    this.setToken(response.data.access_token)
+                    this.setToken(response.data.data.access_token)
                     return { success: true, message: '登录成功' }
                 } else {
                     return { success: false, message: response.msg || '登录失败' }
@@ -100,58 +96,6 @@ export const useAuthStore = defineStore('authStore', {
                 return { success: true, message: '登出成功' }
             } else {
                 return { success: false, message: res.msg || '登出失败' }
-            }
-        },
-
-        /**
-         * 获取用户信息
-         */
-        async fetchUserInfo() {
-            try {
-                const { getUserInfo } = await import('~/app/composables/useUserApi')
-                const response = await getUserInfo()
-                if (response.code === 200 && response.data) {
-                    const apiUser = response.data
-                    this.setLoginInfo({
-                        userId: apiUser.userId,
-                        userName: apiUser.nickname || apiUser.username,
-                        phone: apiUser.phone,
-                        email: apiUser.email,
-                        nickname: apiUser.nickname,
-                        avatar: apiUser.avatar,
-                        roles: [apiUser.role]
-                    })
-                    return { success: true, data: response.data }
-                } else {
-                    return { success: false, message: response.msg || response.message || '获取用户信息失败' }
-                }
-            } catch (err) {
-                return { success: false, message: err instanceof Error ? err.message : '获取用户信息失败' }
-            }
-        },
-
-        /**
-         * 更新用户信息
-         */
-        async updateUserInfo(params: { nickname?: string; avatar?: string; phone?: string; email?: string }) {
-            try {
-                const { updateProfile } = await import('~/app/composables/useUserApi')
-                const response = await updateProfile(params)
-                if (response.code === 200 && response.data) {
-                    this.setLoginInfo({
-                        userId: response.data.userId,
-                        userName: response.data.nickname || response.data.username,
-                        phone: response.data.phone,
-                        email: response.data.email,
-                        nickname: response.data.nickname,
-                        avatar: response.data.avatar,
-                    })
-                    return { success: true, data: response.data }
-                } else {
-                    return { success: false, message: response.msg || response.message || '更新用户信息失败' }
-                }
-            } catch (err) {
-                return { success: false, message: err instanceof Error ? err.message : '更新用户信息失败' }
             }
         }
     },

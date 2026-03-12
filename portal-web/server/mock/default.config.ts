@@ -25,46 +25,47 @@ export const headerConfigData = {
         },
         {
             "id": "1754837260690402mmxgl7lu",
-            "columnName": "商品列表",
-            "columnLink": "/goods-list",
+            "columnName": "政策中心",
+            "columnLink": "/policy",
             "child": [],
             "sequence": "22",
+            "runType": "1"
+        },
+        {
+            "id": "1754837274550029y7lqj8s1",
+            "columnName": "技术交流",
+            "columnLink": "/community",
+            "child": [],
+            "sequence": "23",
+            "runType": "1"
+        },
+        {
+            "id": "1754837288409656z8n9k9t2",
+            "columnName": "知识中心",
+            "columnLink": "/knowledge",
+            "child": [],
+            "sequence": "24",
             "runType": "1"
         }
     ],
     "showRegisterButton": false,
     "workBenchList": [
         {
-            "name": "企业工作台",
-            "link": "/cloud-market/user-center",
-            "needLogin": true,
-            "showRoles": []
-        },
-        {
-            "name": "服务商工作台",
-            "link": "http://devtest.inspuriip.com:30005/cloud-market-manage-web/#/login?redirect=/index",
-            "showRoles": ["service_provider"],
-            "needLogin": true
-        },
-        {
-            "name": "运营工作台",
-            "link": "http://devtest.inspuriip.com:30005/cloud-market-manage-web/#/login?redirect=/index",
-            "showRoles": ["superAdmin",
-                "admin"],
-            "needLogin": true
-        },
-        {
-            "name": "个人工作台",
-            "link": "iip.inspur.com",
+            "name": "个人中心",
+            "link": "/user/profile",
             "needLogin": true,
             "showRoles": null
         }
     ],
     "dropdownList": [
         {
-            "name": "认证中心",
-            "link": "/cloud-market/user-center"
-        }
+            "name": "收藏记录",
+            "link": "/user/favorites"
+        },
+        {
+            "name": "浏览历史",
+            "link": "/user/history"
+        },
     ]
 }
 
