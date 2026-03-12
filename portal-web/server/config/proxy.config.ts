@@ -33,11 +33,11 @@ export const proxyTable: ProxyRouteConfig[] = [
     enabled: true
   },
   {
-    prefix: '/prod-base',
-    target: process.env.NUXT_PROXY_PROD_BASE ?? 'http://devtest.inspuriip.com:30006',
-    stripPrefix: true,
+    prefix: '/community',
+    target: 'http://devtest.inspuriip.com:30005',
+    stripPrefix: false,
     changeOrigin: true,
-    enabled: false
+    enabled: true
   },
   {
     prefix: '/uoc',

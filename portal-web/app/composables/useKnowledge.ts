@@ -12,7 +12,7 @@ import type {
  */
 export function useKnowledge() {
     const config = useRuntimeConfig()
-    const baseURL = '/api/v1'
+    const baseURL = '/community/v1'
 
     /**
      * 获取知识分类列表

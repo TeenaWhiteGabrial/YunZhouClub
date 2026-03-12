@@ -12,7 +12,7 @@ import type {
  */
 export function useSearch() {
     const config = useRuntimeConfig()
-    const baseURL = '/api/v1'
+    const baseURL = '/community/v1'
 
     /**
      * 智能搜索

@@ -13,7 +13,7 @@ import type {
  */
 export function usePolicy() {
     const config = useRuntimeConfig()
-    const baseURL = '/api/v1'
+    const baseURL = '/community/v1'
 
     /**
      * 获取政策列表

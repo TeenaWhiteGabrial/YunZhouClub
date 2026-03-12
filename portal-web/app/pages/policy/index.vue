@@ -25,22 +25,7 @@
                             {{ category.name }}
                         </div>
                     </div>
-                </div>
-
-                <div class="filter-section">
-                    <h3 class="filter-title">地区</h3>
-                    <div class="filter-options">
-                        <div
-                            v-for="region in regions"
-                            :key="region.id"
-                            class="filter-option"
-                            :class="{ active: filters.region === region.name }"
-                            @click="filters.region = region.name"
-                        >
-                            {{ region.name }}
-                        </div>
-                    </div>
-                </div>
+                </div>                
 
                 <div class="filter-section">
                     <h3 class="filter-title">发布部门</h3>
@@ -195,13 +180,6 @@ const total = ref(0)
 const currentPage = ref(1)
 const pageSize = ref(10)
 
-// 地区选项
-const regions = [
-    { id: 'r001', name: '全国' },
-    { id: 'r002', name: '山东省' },
-    { id: 'r003', name: '青岛市' },
-    { id: 'r004', name: '济南市' }
-]
 
 // 排序选项
 const sortOptions = [

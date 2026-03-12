@@ -20,7 +20,7 @@ import type {
  */
 export function useCommunity() {
     const config = useRuntimeConfig()
-    const baseURL =  '/api/v1'
+    const baseURL =  '/community/v1'
 
     // ========== 实践分享 ==========
 

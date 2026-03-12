@@ -17,7 +17,7 @@ import type {
  */
 export function useUser() {
     const config = useRuntimeConfig()
-    const baseURL =  '/api/v1'
+    const baseURL =  '/community/v1'
 
     /**
      * 获取用户信息
